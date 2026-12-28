@@ -1,431 +1,571 @@
 <!DOCTYPE html>
-<html lang="fr" class="scroll-smooth">
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Affiche Enseignement Scientifique : Les Baleines, le Son et les Vibrations</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        ocean: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            200: '#bae6fd',
-                            300: '#7dd3fc',
-                            400: '#38bdf8',
-                            500: '#0284c7',
-                            600: '#0369a1',
-                            700: '#075985',
-                            800: '#0c4a6e',
-                            900: '#0a324d',
-                            950: '#041d2f',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Configuration de la page pour une impression A4 Paysage sur 1 seule page */
-        @page {
-            size: A4 landscape;
-            margin: 0;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.A.B.P. // R.A.Z. — Portail Interne</title>
+  <style>
+    :root {
+      --bg-dark: #06090e;
+      --bg-panel: rgba(13, 19, 28, 0.78);
+      --border: rgba(242, 194, 0, 0.28);
+      --accent: #f2c200;
+      --accent-glow: rgba(242, 194, 0, 0.35);
+      --cyan: #38bdf8;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
 
-        .a4-page {
-            width: 297mm;
-            height: 210mm;
-            max-width: 297mm;
-            max-height: 210mm;
-            box-sizing: border-box;
-            overflow: hidden;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .glass-card {
-            background: rgba(10, 50, 77, 0.85);
-            backdrop-filter: blur(8px);
-            border: 1px solid rgba(56, 189, 248, 0.22);
-        }
+    body {
+      font-family: "Segoe UI", "Roboto", monospace;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      perspective: 1200px;
+    }
 
-        .ocean-gradient {
-            background: linear-gradient(135deg, #041d2f 0%, #075985 50%, #0284c7 100%);
-        }
+    /* ---- FOND 3D EN PERSPECTIVE ---- */
+    .bg-grid-3d {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      background-image:
+        linear-gradient(rgba(242, 194, 0, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 194, 0, 0.06) 1px, transparent 1px);
+      background-size: 55px 55px;
+      transform: perspective(600px) rotateX(62deg) translateY(0);
+      animation: gridMove 14s linear infinite;
+      z-index: -2;
+      pointer-events: none;
+    }
 
-        /* Optimization pour l'impression A4 Paysage */
-        @media print {
-            html, body {
-                width: 297mm !important;
-                height: 210mm !important;
-                background-color: #ffffff !important;
-                color: #0f172a !important;
-                overflow: hidden !important;
-            }
-            .no-print, header, button {
-                display: none !important;
-            }
-            .a4-page {
-                width: 297mm !important;
-                height: 210mm !important;
-                padding: 6mm 8mm !important;
-                box-shadow: none !important;
-                background-color: #ffffff !important;
-            }
-            .glass-card, .bg-ocean-950, .ocean-gradient {
-                background: #ffffff !important;
-                color: #0f172a !important;
-                border: 1px solid #94a3b8 !important;
-                box-shadow: none !important;
-                backdrop-filter: none !important;
-            }
-            h1, h2, h3, h4, strong, .text-white, .text-cyan-100, .text-cyan-200, .text-cyan-300, .text-cyan-400 {
-                color: #0369a1 !important;
-            }
-            p, td, th, li, span, div {
-                color: #334155 !important;
-            }
-            a {
-                color: #0284c7 !important;
-                text-decoration: underline !important;
-            }
-            .grid {
-                display: grid !important;
-                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-                gap: 0.5rem !important;
-            }
-        }
-    </style>
+    @keyframes gridMove {
+      0% { transform: perspective(600px) rotateX(62deg) translateY(0); }
+      100% { transform: perspective(600px) rotateX(62deg) translateY(55px); }
+    }
+
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 50% 25%, rgba(242, 194, 0, 0.07), rgba(6, 9, 14, 0.92) 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ---- SCANLINE SUBTILE ---- */
+    .scanline {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, rgba(242, 194, 0, 0.35), transparent);
+      animation: scan 6s linear infinite;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    @keyframes scan {
+      0% { top: -5%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 105%; opacity: 0; }
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 20px 80px;
+    }
+
+    /* ---- HEADER ---- */
+    header {
+      text-align: center;
+      margin-bottom: 35px;
+      position: relative;
+    }
+
+    .badge-top {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(242, 194, 0, 0.07);
+      margin-bottom: 14px;
+      box-shadow: 0 0 18px rgba(242, 194, 0, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 44px);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 0 22px rgba(242, 194, 0, 0.25);
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    /* ---- NAVIGATION PAR ONGLETS ---- */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .tab-btn {
+      background: rgba(15, 22, 33, 0.85);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn:hover {
+      color: #fff;
+      border-color: var(--border);
+      transform: translateY(-2px);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #000;
+      border-color: var(--accent);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    /* ---- CARTES 3D ---- */
+    .panel {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-3d {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      transform-style: preserve-3d;
+      transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+      margin-bottom: 22px;
+    }
+
+    .card-3d:hover {
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 25px rgba(242, 194, 0, 0.08);
+    }
+
+    .card-title {
+      font-size: 15px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding-bottom: 10px;
+    }
+
+    /* ---- GRILLE APERÇU ---- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      padding: 18px;
+      transform: translateZ(20px);
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ---- PROCÉDURES ---- */
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-left: 3px solid var(--accent);
+      padding: 16px 18px;
+      border-radius: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-item:hover {
+      transform: translateX(6px);
+      border-color: var(--accent);
+      background: rgba(242, 194, 0, 0.04);
+    }
+
+    .step-num {
+      min-width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      background: rgba(242, 194, 0, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .decree-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      background: rgba(239, 68, 68, 0.07);
+      border: 1px dashed rgba(239, 68, 68, 0.45);
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .decree-box ul {
+      margin-top: 6px;
+      padding-left: 18px;
+      color: #e5e7eb;
+    }
+
+    .decree-box li {
+      margin-bottom: 4px;
+    }
+
+    /* ---- FORMULAIRE INTERNE ---- */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: rgba(6, 9, 14, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(242, 194, 0, 0.18);
+    }
+
+    .field textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      background: var(--accent);
+      color: #000;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 25px var(--accent-glow);
+    }
+
+    .toast {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--success);
+      color: #6ee7b7;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: #555f6e;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-top: 40px;
+      text-transform: uppercase;
+    }
+  </style>
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col items-center justify-center p-2 selection:bg-cyan-500 selection:text-white">
+<body>
+  <div class="bg-grid-3d"></div>
+  <div class="bg-vignette"></div>
+  <div class="scanline"></div>
 
-    <!-- Header Navigation (Masqué à l'impression) -->
-    <header class="w-full max-w-[297mm] mb-2 flex items-center justify-between no-print px-2">
-        <div class="flex items-center space-x-3">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center text-white text-base font-bold shadow-md">
-                <i class="fa-solid fa-water"></i>
-            </div>
-            <div>
-                <h1 class="font-bold text-sm text-white leading-tight">Affiche Scientifique • Format A4 Paysage (3 Colonnes)</h1>
-                <p class="text-[10px] text-cyan-400">Physique-Chimie</p>
-            </div>
-        </div>
-        
-        <div class="flex items-center gap-3">
-            <button onclick="window.print()" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs transition-all shadow-md flex items-center gap-2 cursor-pointer">
-                <i class="fa-solid fa-print"></i> Imprimer / PDF (Format A4 Paysage)
-            </button>
-        </div>
+  <div class="container">
+    <header>
+      <div class="badge-top">ACCÈS RESTREINT // DIVISION FÉDÉRALE</div>
+      <h1>PORTAIL <span>R.A.Z.</span></h1>
+      <p class="subtitle">Restriction &amp; Access Zone — S.A.B.P.</p>
     </header>
 
-    <!-- Feuille de travail A4 Paysage -->
-    <div class="a4-page bg-slate-950 border border-slate-800 rounded-2xl shadow-2xl p-3.5 flex flex-col justify-between">
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="openTab('apercu', this)">Aperçu</button>
+      <button class="tab-btn" onclick="openTab('procedures', this)">Procédures</button>
+      <button class="tab-btn" onclick="openTab('formulaire', this)">Formulaire interne R.A.Z.</button>
+    </nav>
 
-        <!-- En-tête de l'Affiche Paysage -->
-        <section class="ocean-gradient text-white p-3 rounded-2xl border border-ocean-800 flex items-center justify-between gap-3">
-            <div>
-                <span class="text-[9px] uppercase tracking-widest font-extrabold text-cyan-300 bg-cyan-950/80 border border-cyan-500/40 px-3 py-1 rounded-full inline-block mb-1 shadow-sm">
-                    Projet Enseignement Scientifique 
-                </span>
-                <h1 class="text-lg font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-cyan-100 to-cyan-300 leading-tight">
-                    LES BALEINES : LE SON ET LES VIBRATIONS
-                </h1>
-                <p class="text-[11px] text-cyan-100 font-light">
-                    Comment les géants des océans utilisent-ils les ondes mécaniques pour communiquer et se repérer ?
-                </p>
-            </div>
-
-            <!-- Synthèse des données clés en bande horizontale -->
-            <div class="flex gap-2 text-[11px]">
-                <div class="bg-ocean-950/80 border border-cyan-500/30 px-2.5 py-1.5 rounded-xl text-center">
-                    <span class="block text-[9px] text-cyan-300 font-bold uppercase">Eau de mer</span>
-                    <strong class="text-white text-xs">≈ 1 500 m/s</strong>
-                </div>
-                <div class="bg-ocean-950/80 border border-yellow-500/30 px-2.5 py-1.5 rounded-xl text-center">
-                    <span class="block text-[9px] text-yellow-300 font-bold uppercase">Rapport Air/Eau</span>
-                    <strong class="text-white text-xs">≈ 4,4× plus vite</strong>
-                </div>
-                <div class="bg-ocean-950/80 border border-slate-500/30 px-2.5 py-1.5 rounded-xl text-center">
-                    <span class="block text-[9px] text-slate-300 font-bold uppercase">Air (20°C)</span>
-                    <strong class="text-white text-xs">≈ 340 m/s</strong>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contenu Principal en Layout 3 Colonnes Côte à Côte -->
-        <main class="grid grid-cols-3 gap-2.5 my-2 flex-1 items-stretch">
-
-            <!-- ================= COLONNE 1 : PHYSIQUE DU SON ================= -->
-            <div class="flex flex-col justify-between gap-2">
-
-                <!-- Catégorie 1 : Qu'est-ce que le son ? -->
-                <div class="glass-card rounded-2xl p-3 space-y-2 text-[11px] flex-1">
-                    <div class="flex items-center justify-between border-b border-ocean-800 pb-1.5">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 h-5 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs">1</span>
-                            <h2 class="font-bold text-sm text-white">Qu'est-ce que le son ?</h2>
-                        </div>
-                    </div>
-
-                    <p class="text-slate-200 leading-snug">
-                        Le son est une <strong class="text-cyan-300">onde mécanique progressive</strong>. Il correspond à la propagation de vibrations des particules du milieu sans transport global de matière.
-                    </p>
-
-                    <div class="bg-red-950/40 border-l-4 border-red-500 p-2 rounded-r-xl text-[10px] text-red-200">
-                        <i class="fa-solid fa-circle-exclamation mr-1 text-red-400"></i>
-                        <strong>Propriété essentielle :</strong> Le son a obligatoirement besoin d'un milieu matériel pour se propager (liquide, solide, gaz). Il ne se propage <strong>pas dans le vide</strong>.
-                    </div>
-
-                    <div class="space-y-1.5 text-[10px]">
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <strong class="text-cyan-300">La Fréquence (f) :</strong> Mesurée en hertz (Hz), elle correspond au nombre de vibrations par seconde.
-                            <ul class="list-disc pl-4 mt-0.5 text-slate-300">
-                                <li>Fréquence faible = Son grave</li>
-                                <li>Fréquence élevée = Son aigu</li>
-                            </ul>
-                        </div>
-
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <strong class="text-cyan-300">L'Amplitude :</strong> Liée à l'intensité de la vibration et au niveau sonore perçu en décibels (dB).
-                        </div>
-
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <strong class="text-cyan-300">La Propagation :</strong> Vitesse de l'onde dans le milieu, dépendant de la température, de la pression et de la salinité.
-                        </div>
-                    </div>
-
-                    <!-- Source de la section 1 -->
-                    <div class="pt-1.5 border-t border-ocean-800 text-[10px]">
-                        <span class="text-slate-400">Source scientifique :</span>
-                        <a href="https://www.spektrum.de" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-semibold hover:underline inline-flex items-center gap-1 ml-1">
-                            Spektrum.de — Les baleines : le son et les vibrations <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- IMAGE 1 : Spektrum (En entier sans rognage) -->
-                <div class="glass-card rounded-2xl p-2">
-                    <div class="w-full flex items-center justify-center overflow-hidden rounded-xl mb-1.5">
-                        <img src="https://images.openai.com/static-rsc-4/jzp7Gcrhyta4YjTuXLCU5XHy0w1Q9Gzl7dwMtsa2reSugEW_tqPTI2sl7uVatGpEJnizkXUZrsJqF3rv5wyl5lpoNS6Rva-M49-7LwYGGRYQyqzjVaOzWQsE1q0zvheEr0A-OoWFnzVbceV-PU4-a-EkDAumMHrSNnrPF2FySL7RZ7UAP62gR-4rHjHg5G4w?purpose=fullsize" 
-                             alt="Propagation des ondes mécaniques dans l'océan" 
-                             class="w-full h-auto object-contain rounded-xl max-h-24">
-                    </div>
-                    <div class="text-[10px] text-slate-300 flex items-center justify-between px-1">
-                        <span>Propagation & Réflexion de l'onde</span>
-                        <a href="https://www.spektrum.de" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold flex items-center gap-1">
-                            Spektrum.de <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- ================= COLONNE 2 : UTILISATION PAR LES BALEINES & ÉCHOLOCALISATION ================= -->
-            <div class="flex flex-col justify-between gap-2">
-
-                <!-- Catégorie 2 : Utilisation des sons & Écholocalisation -->
-                <div class="glass-card rounded-2xl p-3 space-y-2 text-[11px] flex-1">
-                    <div class="flex items-center justify-between border-b border-ocean-800 pb-1.5">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 h-5 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs">2</span>
-                            <h2 class="font-bold text-sm text-white">Utilisation du son par les cétacés</h2>
-                        </div>
-                    </div>
-
-                    <div class="space-y-1.5 text-[10px]">
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <h3 class="font-bold text-white text-[11px] flex items-center gap-1.5">
-                                <i class="fa-solid fa-comments text-cyan-400"></i> 1. Communication
-                            </h3>
-                            <p class="text-slate-300 leading-snug">
-                                Les baleines à bosse émettent des chants complexes qui se répètent et varient (rôle dans la reproduction). Les sons graves se propagent sur de très grandes distances.
-                            </p>
-                        </div>
-
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <h3 class="font-bold text-white text-[11px] flex items-center gap-1.5">
-                                <i class="fa-solid fa-radar text-yellow-400"></i> 2. Écholocalisation (Sonar Naturel)
-                            </h3>
-                            <p class="text-slate-300 leading-snug">
-                                Le cachalot (baleine à dents) émet des clics sonores à haute fréquence. L'onde se déplace à une vitesse v = 1 500 m/s dans l'eau, rebondit sur une proie puis revient sous forme d'écho.
-                            </p>
-                            <div class="p-1 bg-ocean-900 rounded-lg text-center font-mono text-cyan-300 text-[10px] border border-cyan-500/30 mt-1">
-                                Calcul de la distance : d = (v × t) / 2
-                            </div>
-                        </div>
-
-                        <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800">
-                            <h3 class="font-bold text-white text-[11px] flex items-center gap-1.5">
-                                <i class="fa-solid fa-compass text-emerald-400"></i> 3. Repérage & Navigation
-                            </h3>
-                            <p class="text-slate-300 leading-snug">
-                                La visibilité sous l'eau étant limitée, les signaux sonores permettent de maintenir le contact entre individus hors du champ de vision.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Tableau de Données Chiffrées -->
-                    <div class="overflow-x-auto rounded-xl border border-ocean-800 mt-1">
-                        <table class="w-full text-left text-[10px]">
-                            <thead class="bg-ocean-950 text-cyan-300 uppercase font-bold text-[9px]">
-                                <tr>
-                                    <th class="p-1.5">Espèce / Signal</th>
-                                    <th class="p-1.5">Plage de Fréquence</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-ocean-800/60 text-slate-200">
-                                <tr>
-                                    <td class="p-1.5 font-medium">Baleines à fanons</td>
-                                    <td class="p-1.5 text-cyan-300 font-semibold">0 Hz à 5 000 Hz</td>
-                                </tr>
-                                <tr>
-                                    <td class="p-1.5 font-medium">Baleine Bleue</td>
-                                    <td class="p-1.5 text-cyan-300 font-semibold">15 Hz à 20 Hz (Infrasons)</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <!-- Source de la section 2 -->
-                    <div class="pt-1.5 border-t border-ocean-800 text-[10px]">
-                        <span class="text-slate-400">Source scientifique :</span>
-                        <a href="https://www.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-semibold hover:underline inline-flex items-center gap-1 ml-1">
-                            NOAA — Why do whales make sounds? <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- IMAGE 2 : NOAA Fisheries (En entier sans rognage) -->
-                <div class="glass-card rounded-2xl p-2">
-                    <div class="w-full flex items-center justify-center overflow-hidden rounded-xl mb-1.5">
-                        <img src="https://images.openai.com/static-rsc-4/3pAgg9gx5dM6dD_sGTPbB6WMwaabb7HWbZRzQ7OTFg6An5wjW-KklmhuI30X0Y3-aXIksOrwAWEo-rlgU4OjPyBNcu_r7U3cgJLFcj8i7ScESD4vMa-M7z45P-yaJzUWkIG8fie5kKBiIy1X5xxTTAid8J33yhb_LS6nXGL68w3-GeGzDWDzh2LMAo3_dHl7?purpose=fullsize" 
-                             alt="Écholocalisation et enregistrement des sons" 
-                             class="w-full h-auto object-contain rounded-xl max-h-24">
-                    </div>
-                    <div class="text-[10px] text-slate-300 flex items-center justify-between px-1">
-                        <span>Écholocalisation & Vocalisations</span>
-                        <a href="https://www.fisheries.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline font-semibold flex items-center gap-1">
-                            NOAA Fisheries <i class="fa-solid fa-arrow-up-right-from-square text-[8px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- ================= COLONNE 3 : HYDROPHONES, SPECTROGRAMMES & POLLUTION SONORE ================= -->
-            <div class="flex flex-col justify-between gap-2">
-
-                <!-- Catégorie 3 : Mesures Scientifiques & Hydrophones -->
-                <div class="glass-card rounded-2xl p-3 space-y-2 text-[11px] flex-1">
-                    <div class="flex items-center justify-between border-b border-ocean-800 pb-1.5">
-                        <div class="flex items-center gap-2">
-                            <span class="w-5 h-5 rounded-lg bg-cyan-500/20 text-cyan-400 font-bold flex items-center justify-center text-xs">3</span>
-                            <h2 class="font-bold text-sm text-white">Mesures & Hydrophones</h2>
-                        </div>
-                    </div>
-
-                    <p class="text-slate-200 leading-snug text-[10px]">
-                        Les chercheurs utilisent un <strong class="text-cyan-300">hydrophone</strong>, un capteur piézoélectrique sous-marin qui transforme les variations de pression acoustique en signal électrique.
-                    </p>
-
-                    <div class="p-2 bg-ocean-950/80 rounded-xl border border-ocean-800 text-[10px]">
-                        <strong class="text-white block font-bold border-b border-ocean-800 pb-1 mb-1">Le Spectrogramme (Graphique du son) :</strong>
-                        <ul class="space-y-0.5 text-slate-300">
-                            <li><strong class="text-cyan-300">Axe horizontal (X) :</strong> Temps en secondes (s)</li>
-                            <li><strong class="text-cyan-300">Axe vertical (Y) :</strong> Fréquence en hertz (Hz)</li>
-                            <li><strong class="text-cyan-300">Couleurs :</strong> Intensité / Amplitude du signal (dB)</li>
-                        </ul>
-                    </div>
-
-                    <!-- IMAGE 3 : NOAA Sanctuaries 1 (En entier sans rognage) -->
-                    <div class="w-full flex items-center justify-center overflow-hidden rounded-xl">
-                        <img src="https://images.openai.com/static-rsc-4/XeG41ywZIWtL4Pt46bJfusMGzYLZ9GtfBWutqprIwSTJotvkLIdIuzpPREIiwrW1vfD-CPewcl5_ZOXCdss4o-M-6uUvV7kdakXUYdMiblDQP3lPWQKLBA029xbHDFly7_D5iOG4TolVryZ-TXmzqsR2Fsobq1nYLM1QhqrirDR77QPbySMz0HlxM_D87l6k?purpose=fullsize" 
-                             alt="Station d'écoute par hydrophone" 
-                             class="w-full h-auto object-contain rounded-xl max-h-16">
-                        <div class="text-[9px] text-slate-300 flex items-center justify-between mt-1 px-1">
-                            <span>Capteurs hydroacoustiques</span>
-                            <a href="https://sanctuaries.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
-                                Sanctuaries NOAA <i class="fa-solid fa-arrow-up-right-from-square text-[7px]"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Sources de la section 3 -->
-                    <div class="pt-1 border-t border-ocean-800 text-[9px] space-y-0.5">
-                        <span class="text-slate-400 block">Sources scientifiques :</span>
-                        <a href="https://sanctuaries.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-semibold hover:underline block">
-                            • NOAA Sanctuaries — Ocean Acoustics <i class="fa-solid fa-arrow-up-right-from-square text-[7px]"></i>
-                        </a>
-                        <a href="https://oceanexplorer.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-semibold hover:underline block">
-                            • NOAA Ocean Exploration — Hydrophones <i class="fa-solid fa-arrow-up-right-from-square text-[7px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Catégorie 4 : Pollution Sonore Anthropique -->
-                <div class="glass-card rounded-2xl p-2.5 space-y-1.5 text-[11px]">
-                    <div class="flex items-center justify-between border-b border-ocean-800 pb-1">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-4 h-4 rounded-md bg-red-500/20 text-red-400 font-bold flex items-center justify-center text-[10px]">4</span>
-                            <h2 class="font-bold text-xs text-white">Impact du bruit humain</h2>
-                        </div>
-                    </div>
-
-                    <p class="text-[10px] text-slate-200 leading-snug">
-                        Les moteurs de navires, sonars militaires et forages génèrent un bruit de fond sous-marin permanent qui perturbe la faune marine.
-                    </p>
-
-                    <div class="grid grid-cols-2 gap-1.5 text-[9px]">
-                        <div class="p-1.5 bg-red-950/30 border border-red-500/30 rounded-xl">
-                            <strong class="text-red-300 block">Masquage</strong>
-                            Empêche la détection des chants.
-                        </div>
-                        <div class="p-1.5 bg-amber-950/30 border border-amber-500/30 rounded-xl">
-                            <strong class="text-amber-300 block">Stress & Désorientation</strong>
-                            Changement de trajectoires.
-                        </div>
-                    </div>
-
-                    <!-- IMAGE 4 : NOAA Sanctuaries 2 (En entier sans rognage) -->
-                    <div class="w-full flex items-center justify-center overflow-hidden rounded-xl mt-1">
-                        <img src="https://images.openai.com/static-rsc-4/D1U7LqAzhza6-M57_3vdGGftMGpI0Rx5PPXvcwUBCtDcQPhUneF5lgh6o1a5OGps4SxKz_e7AhTEI-SPk_uCOJNfWCotcnoKlhm2qaKSu0M3iSkw7mVxsesiE0mcJvGY9r43j5Be8eFl1tUsei1HBPsXzi422h2AWwvOXjM10rfPHDgCLMh7U2w6i7Byf-OY?purpose=fullsize" 
-                             alt="Recherche sur le bruit anthropique" 
-                             class="w-full h-auto object-contain rounded-xl max-h-16">
-                    </div>
-
-                    <!-- Source de la section 4 -->
-                    <div class="pt-1 border-t border-ocean-800 text-[9px]">
-                        <span class="text-slate-400">Source :</span>
-                        <a href="https://www.fisheries.noaa.gov" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-semibold hover:underline inline-flex items-center gap-1 ml-1">
-                            NOAA Fisheries — Understanding Sound in the Ocean <i class="fa-solid fa-arrow-up-right-from-square text-[7px]"></i>
-                        </a>
-                    </div>
-                </div>
-
-            </div>
-
-        </main>
-
-        <!-- SECTION CONCLUSION DE L'AFFICHE -->
-        <div class="glass-card rounded-2xl p-2.5 border-t-2 border-t-cyan-400">
-            <h2 class="font-bold text-xs text-white flex items-center gap-1.5 mb-1">
-                <i class="fa-solid fa-flag-checkered text-cyan-400"></i> Conclusion
-            </h2>
-            <p class="text-[10px] text-slate-200 leading-snug">
-                Le son joue un rôle vital dans la vie des baleines. Grâce aux vibrations et aux ondes mécaniques, elles communiquent, se repèrent et chassent dans un milieu où la lumière pénètre peu. Dans l'eau de mer, le son se propage environ <strong>4,4 fois plus vite que dans l'air (1 500 m/s contre 340 m/s)</strong>. Les scientifiques enregistrent ces signaux avec des <strong>hydrophones</strong> et les analysent sur des <strong>spectrogrammes</strong>. La préservation de l'environnement sonore marin contre la pollution anthropique est désormais un enjeu majeur pour la conservation des cétacés.
-            </p>
+    <!-- ONGLET 1 : APERÇU -->
+    <section id="apercu" class="panel active">
+      <div class="card-3d tilt">
+        <div class="card-title">▸ Classification de l'unité</div>
+        <div class="grid-3">
+          <div class="stat-box">
+            <div class="stat-label">Désignation</div>
+            <div class="stat-value">R.A.Z.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Rattachement</div>
+            <div class="stat-value">S.A.B.P.</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Statut</div>
+            <div class="stat-value" style="color: var(--success);">● OPÉRATIONNEL</div>
+          </div>
         </div>
+      </div>
 
-    </div>
+      <div class="card-3d tilt">
+        <div class="card-title">▸ Note interne</div>
+        <p style="font-size: 14px; line-height: 1.6; color: var(--muted);">
+          Plateforme interne dédiée aux agents de la division <strong style="color:#fff;">R.A.Z.</strong> (Restriction &amp; Access Zone).
+          Consultez l'onglet <strong style="color:var(--accent);">Procédures</strong> avant chaque déploiement et utilisez le
+          <strong style="color:var(--accent);">Formulaire interne</strong> pour vos rapports et vérifications.
+        </p>
+      </div>
+    </section>
 
+    <!-- ONGLET 2 : PROCÉDURES -->
+    <section id="procedures" class="panel">
+      <div class="card-3d tilt">
+        <div class="card-title">▸ Procédures de contrôle</div>
+        <div class="step-list">
+
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              Observer l'environnement (sorties, angles morts, mains, monde autour).
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              Approcher à bonne distance et montrer son appartenance au <strong>S.A.B.P.</strong> (plus précisément <strong>R.A.Z.</strong>).
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              Procéder à une palpation de sécurité, et demander sa carte d'identité (vérifier s'il n'en a pas plusieurs sur lui).
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              En cas de double nationalité, appliquer le <strong>décret n° 1112202026-1 du 11/12/2026</strong> :
+              <div class="decree-box">
+                <ul>
+                  <li><strong>S'il choisit la nationalité péricaine :</strong> supprimer sa carte d'identité américaine et le ramener sur les terres de Cayo Perico.</li>
+                  <li><strong>S'il choisit la nationalité américaine :</strong> détruire sa carte d'identité péricaine (et l'emmener au gouvernement pour le régulariser s'il n'a pas de CI américaine).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              Clôturer le contrôle.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 3 : FORMULAIRE INTERNE R.A.Z. -->
+    <section id="formulaire" class="panel">
+      <div class="card-3d tilt">
+        <div class="card-title">▸ Formulaire interne R.A.Z.</div>
+        <form id="raz-form">
+          <div class="form-grid">
+            <div class="field">
+              <label>Matricule / Agent</label>
+              <input type="text" placeholder="Ex: RAZ-04" required />
+            </div>
+            <div class="field">
+              <label>Date</label>
+              <input type="date" required />
+            </div>
+            <div class="field">
+              <label>Nom / Prénom du contrôlé</label>
+              <input type="text" placeholder="Identité complète" required />
+            </div>
+            <div class="field">
+              <label>Statut nationalité</label>
+              <select required>
+                <option value="">-- Sélectionner --</option>
+                <option>Américaine</option>
+                <option>Péricaine</option>
+                <option>Double nationalité (décret appliqué)</option>
+                <option>Sans papier / Inconnu</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 18px;">
+            <label>Observations / Suite donnée</label>
+            <textarea placeholder="Résumé du contrôle, pièces vérifiées, décret appliqué..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Transmettre le rapport</button>
+          <div class="toast" id="toast">
+            ✓ Dossier enregistré en local (pensez à relier un webhook Discord ou Apps Script pour l'envoi automatique).
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      S.A.B.P. // DIVISION R.A.Z. — USAGE INTERNE UNIQUEMENT
+    </footer>
+  </div>
+
+  <script>
+    // Navigation par onglets
+    function openTab(tabId, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    // Effet d'inclinaison 3D au survol des cartes
+    document.querySelectorAll('.tilt').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const rotateX = ((y - centerY) / centerY) * -4;
+        const rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+      });
+    });
+
+    // Validation du formulaire
+    document.getElementById('raz-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 4500);
+    });
+  </script>
 </body>
 </html>
