@@ -3,19 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>S.A.B.P. // R.A.Z. — Portail Interne</title>
+  <title>S.A.B.P. — R.A.Z. | Portail Interne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-black: #0e0c0a;
-      --bg-brown-dark: #1c1813;
-      --bg-brown-card: #241f18;
-      --brown-border: #4a3f2f;
-      --yellow-mil: #d9a700;
-      --yellow-bright: #f2c200;
-      --white: #f5f5f0;
-      --muted: #b5ad9e;
-      --danger: #d9534f;
-      --success: #3cb371;
+      --bg-base: #0b0a09;
+      --bg-surface: #14120f;
+      --bg-elevated: #1b1814;
+      --border-subtle: #2f2a22;
+      --border-strong: #4d4334;
+      --accent: #e0b21a;
+      --accent-hover: #c99d10;
+      --accent-soft: rgba(224, 178, 26, 0.10);
+      --text-primary: #f4f3ef;
+      --text-secondary: #b5afa4;
+      --text-muted: #7e786e;
+      --danger: #c94a4a;
+      --success: #3a9d6b;
     }
 
     * {
@@ -24,568 +30,722 @@
       padding: 0;
     }
 
+    html, body {
+      min-height: 100%;
+    }
+
     body {
-      font-family: "Segoe UI", "Roboto", Arial, sans-serif;
-      background-color: var(--bg-black);
-      color: var(--white);
-      min-height: 100vh;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
-    /* ---- FOND 3D EN PERSPECTIVE (CONSERVÉ) ---- */
-    .bg-grid-3d {
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Grille 3D discrète en arrière-plan */
+    .grid-backdrop {
       position: fixed;
-      inset: -50%;
-      width: 200%;
-      height: 200%;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
       background-image:
-        linear-gradient(rgba(217, 167, 0, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(217, 167, 0, 0.08) 1px, transparent 1px);
-      background-size: 55px 55px;
-      transform: perspective(600px) rotateX(62deg) translateY(0);
-      animation: gridMove 16s linear infinite;
+        linear-gradient(to right, rgba(224, 178, 26, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(224, 178, 26, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(720px) rotateX(60deg) translateY(0);
+      animation: driftGrid 26s linear infinite;
       z-index: -2;
       pointer-events: none;
     }
 
-    @keyframes gridMove {
-      0% { transform: perspective(600px) rotateX(62deg) translateY(0); }
-      100% { transform: perspective(600px) rotateX(62deg) translateY(55px); }
+    @keyframes driftGrid {
+      0% { transform: perspective(720px) rotateX(60deg) translateY(0); }
+      100% { transform: perspective(720px) rotateX(60deg) translateY(64px); }
     }
 
-    .bg-vignette {
+    .vignette-backdrop {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 20%, rgba(74, 63, 47, 0.25), rgba(14, 12, 10, 0.94) 70%);
+      background:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(77, 67, 52, 0.18), transparent 70%),
+        linear-gradient(to bottom, rgba(11, 10, 9, 0.35), rgba(11, 10, 9, 0.94) 75%);
       z-index: -1;
       pointer-events: none;
     }
 
-    /* ---- STRUCTURE PRINCIPALE ---- */
-    .wrapper {
-      max-width: 1040px;
+    .shell {
+      max-width: 980px;
       margin: 0 auto;
-      padding: 36px 20px 70px;
+      padding: 40px 24px 64px;
     }
 
-    /* ---- EN-TÊTE MILITAIRE ---- */
-    .top-bar {
+    /* En-tête institutionnel */
+    .masthead {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+      gap: 24px;
       flex-wrap: wrap;
-      gap: 16px;
-      background: var(--bg-brown-dark);
-      border: 1px solid var(--brown-border);
-      border-top: 4px solid var(--yellow-bright);
-      padding: 20px 26px;
-      border-radius: 4px;
-      margin-bottom: 24px;
+      padding: 24px 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent);
+      border-radius: 2px;
     }
 
-    .brand-tag {
+    .eyebrow {
       font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .masthead h1 {
+      font-size: clamp(22px, 3.2vw, 30px);
       font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--yellow-bright);
-      margin-bottom: 4px;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
     }
 
-    .top-bar h1 {
-      font-size: clamp(24px, 4vw, 34px);
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--white);
-      line-height: 1.1;
-    }
-
-    .top-bar h1 span {
-      color: var(--yellow-bright);
-    }
-
-    .top-bar .subtitle {
-      font-size: 12px;
-      color: var(--muted);
-      letter-spacing: 1px;
-      text-transform: uppercase;
+    .masthead-sub {
       margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-secondary);
     }
 
-    .status-pill {
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-indicator {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #14110d;
-      border: 1px solid var(--brown-border);
-      padding: 8px 14px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--white);
+      padding: 6px 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      color: var(--text-primary);
+      font-weight: 500;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
+    .status-indicator::before {
+      content: "";
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       background: var(--success);
     }
 
-    /* ---- NAVIGATION ---- */
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 24px;
+    /* Barre d'onglets */
+    .nav {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-top: 24px;
+      gap: 4px;
+      overflow-x: auto;
     }
 
-    .tab-btn {
-      background: var(--bg-brown-dark);
-      color: var(--muted);
-      border: 1px solid var(--brown-border);
-      padding: 12px 16px;
-      border-radius: 4px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1.5px;
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+      padding: 13px 20px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
-    .tab-btn:hover {
-      color: var(--white);
-      border-color: var(--yellow-mil);
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
     }
 
-    .tab-btn.active {
-      background: var(--yellow-bright);
-      color: #0e0c0a;
-      border-color: var(--yellow-bright);
+    .nav-btn.is-active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      background: var(--bg-surface);
     }
 
-    /* ---- PANNEAUX ---- */
-    .panel {
+    /* Contenu */
+    .section {
       display: none;
+      margin-top: 24px;
     }
 
-    .panel.active {
+    .section.is-active {
       display: block;
     }
 
-    .card {
-      background: var(--bg-brown-card);
-      border: 1px solid var(--brown-border);
-      border-left: 4px solid var(--yellow-mil);
-      border-radius: 4px;
-      padding: 26px;
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
       margin-bottom: 20px;
     }
 
-    .card-title {
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--yellow-bright);
-      padding-bottom: 10px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--brown-border);
-    }
-
-    /* ---- APERÇU ---- */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .info-tile {
-      background: var(--bg-brown-dark);
-      border: 1px solid var(--brown-border);
-      border-radius: 4px;
-      padding: 16px;
-    }
-
-    .info-label {
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .info-value {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--white);
-    }
-
-    .info-note {
-      font-size: 14px;
-      line-height: 1.65;
-      color: var(--white);
-    }
-
-    .info-note strong {
-      color: var(--yellow-bright);
-    }
-
-    /* ---- PROCÉDURES ---- */
-    .step-list {
+    .panel-header {
       display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .step-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      background: var(--bg-brown-dark);
-      border: 1px solid var(--brown-border);
-      padding: 16px 18px;
-      border-radius: 4px;
-    }
-
-    .step-num {
-      min-width: 34px;
-      height: 34px;
-      background: var(--yellow-bright);
-      color: #0e0c0a;
-      font-weight: 900;
-      font-size: 15px;
-      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      border-radius: 3px;
+      padding: 15px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.015);
     }
 
-    .step-text {
+    .panel-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .panel-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .panel-body {
+      padding: 24px;
+    }
+
+    /* Aperçu */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
       font-size: 14px;
-      line-height: 1.6;
-      color: var(--white);
     }
 
-    .decree-box {
-      margin-top: 10px;
-      padding: 12px 14px;
-      background: #17130e;
-      border: 1px solid var(--yellow-mil);
-      border-left: 4px solid var(--danger);
-      border-radius: 3px;
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      width: 220px;
+      color: var(--text-muted);
+      font-weight: 500;
       font-size: 13px;
     }
 
-    .decree-box ul {
-      margin-top: 6px;
+    .spec-table td {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .prose {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Procédures */
+    .procedure-list {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .procedure-row {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .procedure-row:first-child {
+      padding-top: 0;
+    }
+
+    .procedure-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .procedure-index {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 2px;
+    }
+
+    .procedure-index::before {
+      content: "0" counter(step);
+    }
+
+    .procedure-main {
+      font-size: 14px;
+      color: var(--text-primary);
+    }
+
+    .procedure-main strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .decree-callout {
+      margin-top: 12px;
+      padding: 14px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .decree-callout-head {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .decree-callout ul {
       padding-left: 18px;
     }
 
-    .decree-box li {
-      margin-bottom: 4px;
-      color: var(--white);
+    .decree-callout li {
+      margin-bottom: 6px;
     }
 
-    /* ---- FORMULAIRE ---- */
+    .decree-callout li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Formulaire */
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
     }
 
     .field label {
       display: block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1.2px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: var(--yellow-bright);
-      margin-bottom: 6px;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
     }
 
     .field input,
     .field select,
     .field textarea {
       width: 100%;
-      background: #120f0b;
-      border: 1px solid var(--brown-border);
-      border-radius: 4px;
-      padding: 10px 12px;
-      color: var(--white);
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 2px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: inherit;
       font-size: 14px;
-      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-muted);
     }
 
     .field input:focus,
     .field select:focus,
     .field textarea:focus {
-      border-color: var(--yellow-bright);
+      outline: none;
+      border-color: var(--accent);
     }
 
     .field textarea {
-      min-height: 100px;
+      min-height: 118px;
       resize: vertical;
     }
 
-    .btn-submit {
-      width: 100%;
-      padding: 14px;
-      background: var(--yellow-bright);
-      color: #0e0c0a;
-      font-weight: 900;
+    .form-actions {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--accent);
+      color: #0b0a09;
+      border: 1px solid var(--accent);
+      border-radius: 2px;
+      padding: 11px 24px;
+      font-family: inherit;
       font-size: 13px;
-      letter-spacing: 2px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      border: none;
-      border-radius: 4px;
       cursor: pointer;
-      transition: background 0.2s;
+      transition: background 0.15s ease;
     }
 
-    .btn-submit:hover {
-      background: var(--yellow-mil);
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    .btn-submit:disabled {
-      opacity: 0.6;
+    .btn-primary:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .msg-box {
+    .feedback {
       display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 4px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 2px;
       font-size: 13px;
-      font-weight: 600;
-      text-align: center;
+      border: 1px solid var(--border-subtle);
     }
 
-    .msg-box.ok {
+    .feedback.is-ok {
       display: block;
-      background: rgba(60, 179, 113, 0.15);
-      border: 1px solid var(--success);
-      color: #b7f0cf;
+      background: rgba(58, 157, 107, 0.12);
+      border-color: rgba(58, 157, 107, 0.45);
+      color: #bce8d0;
     }
 
-    .msg-box.err {
+    .feedback.is-err {
       display: block;
-      background: rgba(217, 83, 79, 0.15);
-      border: 1px solid var(--danger);
-      color: #f5b7b5;
+      background: rgba(201, 74, 74, 0.12);
+      border-color: rgba(201, 74, 74, 0.45);
+      color: #f0bcbc;
     }
 
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    /* Pied de page */
+    .footer {
       margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--brown-border);
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
     }
 
-    @media (max-width: 640px) {
-      .tabs {
+    @media (max-width: 680px) {
+      .shell {
+        padding: 24px 16px 48px;
+      }
+
+      .masthead,
+      .panel-body,
+      .panel-header {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .form-grid {
         grid-template-columns: 1fr;
+      }
+
+      .spec-table th {
+        width: 130px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="bg-grid-3d"></div>
-  <div class="bg-vignette"></div>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+  <div class="vignette-backdrop" aria-hidden="true"></div>
 
-  <div class="wrapper">
-    <header class="top-bar">
+  <div class="shell">
+    <header class="masthead">
       <div>
-        <div class="brand-tag">Division fédérale — Accès interne</div>
-        <h1>PORTAIL <span>R.A.Z.</span></h1>
-        <div class="subtitle">Restriction &amp; Access Zone — S.A.B.P.</div>
+        <div class="eyebrow mono">S.A.B.P. // DIVISION FÉDÉRALE</div>
+        <h1>Restriction &amp; Access Zone (R.A.Z.)</h1>
+        <p class="masthead-sub">Portail opérationnel, procédures de contrôle et transmission de rapports</p>
       </div>
-      <div class="status-pill">
-        <span class="status-dot"></span>
-        <span>Unité opérationnelle</span>
+      <div class="meta-strip">
+        <span class="status-indicator">Opérationnel</span>
+        <span class="mono">DOC-RAZ-2026</span>
       </div>
     </header>
 
-    <nav class="tabs">
-      <button class="tab-btn active" onclick="openTab('apercu', this)">Aperçu</button>
-      <button class="tab-btn" onclick="openTab('procedures', this)">Procédures</button>
-      <button class="tab-btn" onclick="openTab('formulaire', this)">Formulaire interne R.A.Z.</button>
+    <nav class="nav" role="tablist" aria-label="Navigation du portail">
+      <button class="nav-btn is-active" role="tab" aria-selected="true" data-target="apercu">Aperçu</button>
+      <button class="nav-btn" role="tab" aria-selected="false" data-target="procedures">Procédures</button>
+      <button class="nav-btn" role="tab" aria-selected="false" data-target="formulaire">Formulaire interne R.A.Z.</button>
     </nav>
 
-    <!-- ONGLET 1 : APERÇU -->
-    <section id="apercu" class="panel active">
-      <div class="card">
-        <div class="card-title">Identification de l'unité</div>
-        <div class="info-grid">
-          <div class="info-tile">
-            <div class="info-label">Sigle</div>
-            <div class="info-value">R.A.Z.</div>
-          </div>
-          <div class="info-tile">
-            <div class="info-label">Rattachement</div>
-            <div class="info-value">S.A.B.P.</div>
-          </div>
-          <div class="info-tile">
-            <div class="info-label">Tenue type</div>
-            <div class="info-value">Civil + Kevlar</div>
-          </div>
+    <!-- APERÇU -->
+    <section id="apercu" class="section is-active" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fiche d'unité</span>
+          <span class="panel-tag mono">USAGE INTERNE</span>
+        </div>
+        <div class="panel-body" style="padding: 0;">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Unité</th>
+                <td class="mono">R.A.Z. — Restriction &amp; Access Zone</td>
+              </tr>
+              <tr>
+                <th>Autorité de tutelle</th>
+                <td>S.A.B.P.</td>
+              </tr>
+              <tr>
+                <th>Équipement standard</th>
+                <td>Tenue civile, protection balistique (Kevlar), accréditation</td>
+              </tr>
+              <tr>
+                <th>Référentiel actif</th>
+                <td class="mono">Décret n° 1112202026-1 (11/12/2026)</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title">Directive interne</div>
-        <p class="info-note">
-          Ce portail regroupe les références internes de la division <strong>R.A.Z.</strong> (Restriction &amp; Access Zone).
-          Merci de suivre les <strong>Procédures</strong> lors de chaque contrôle et de transmettre vos rapports via le
-          <strong>Formulaire interne R.A.Z.</strong>.
-        </p>
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Cadre d'emploi</span>
+        </div>
+        <div class="panel-body">
+          <p class="prose">
+            Cet espace centralise la séquence de contrôle réglementaire de la division <strong>R.A.Z.</strong> et le
+            canal de remontée des constatations. Chaque intervention doit respecter l'ordre des étapes de l'onglet
+            <strong>Procédures</strong> avant consignation dans le <strong>Formulaire interne R.A.Z.</strong>
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- ONGLET 2 : PROCÉDURES -->
-    <section id="procedures" class="panel">
-      <div class="card">
-        <div class="card-title">Procédures de contrôle</div>
-        <div class="step-list">
-          <div class="step-item">
-            <div class="step-num">1</div>
-            <div class="step-text">
-              Observer l'environnement (sorties, angles morts, mains, monde autour).
-            </div>
-          </div>
+    <!-- PROCÉDURES -->
+    <section id="procedures" class="section" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Procédures de contrôle</span>
+          <span class="panel-tag mono">5 ÉTAPES</span>
+        </div>
+        <div class="panel-body">
+          <ol class="procedure-list">
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Observer l'environnement (sorties, angles morts, mains, monde autour).
+              </div>
+            </li>
 
-          <div class="step-item">
-            <div class="step-num">2</div>
-            <div class="step-text">
-              Approcher à bonne distance et montrer son appartenance au <strong>S.A.B.P.</strong> (plus précisément <strong>R.A.Z.</strong>).
-            </div>
-          </div>
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Approcher à bonne distance et montrer son appartenance au <strong>S.A.B.P.</strong> (plus précisément <strong>R.A.Z.</strong>).
+              </div>
+            </li>
 
-          <div class="step-item">
-            <div class="step-num">3</div>
-            <div class="step-text">
-              Procéder à une palpation de sécurité, et demander sa carte d'identité (vérifier s'il n'en a pas plusieurs sur lui).
-            </div>
-          </div>
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Procéder à une palpation de sécurité, et demander sa carte d'identité (vérifier s'il n'en a pas plusieurs sur lui).
+              </div>
+            </li>
 
-          <div class="step-item">
-            <div class="step-num">4</div>
-            <div class="step-text">
-              En cas de double nationalité, appliquer le <strong>décret n° 1112202026-1 du 11/12/2026</strong> :
-              <div class="decree-box">
-                <ul>
-                  <li><strong>S'il choisit la nationalité péricaine :</strong> supprimer sa carte d'identité américaine et le ramener sur les terres de Cayo Perico.</li>
-                  <li><strong>S'il choisit la nationalité américaine :</strong> détruire sa carte d'identité péricaine (et l'emmener au gouvernement pour le régulariser s'il n'a pas de CI américaine).</li>
-                </ul>
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                En cas de double nationalité, appliquer le <strong>décret n° 1112202026-1 du 11/12/2026</strong> :
+                <div class="decree-callout">
+                  <div class="decree-callout-head mono">Dispositions applicables</div>
+                  <ul>
+                    <li><strong>Nationalité péricaine retenue :</strong> supprimer la carte d'identité américaine et reconduire l'intéressé sur les terres de Cayo Perico.</li>
+                    <li><strong>Nationalité américaine retenue :</strong> détruire la carte d'identité péricaine (et conduire l'intéressé au gouvernement pour régularisation en l'absence de CI américaine).</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Clôturer le contrôle.
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE INTERNE -->
+    <section id="formulaire" class="section" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Formulaire interne R.A.Z.</span>
+          <span class="panel-tag mono">TRANSMISSION DISCORD</span>
+        </div>
+        <div class="panel-body">
+          <form id="raz-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="matricule">Matricule / Agent</label>
+                <input id="matricule" name="matricule" type="text" placeholder="RAZ-04" required />
+              </div>
+
+              <div class="field">
+                <label for="date">Date du contrôle</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="controle">Identité du contrôlé</label>
+                <input id="controle" name="controle" type="text" placeholder="Nom et prénom" required />
+              </div>
+
+              <div class="field">
+                <label for="nationalite">Statut de nationalité</label>
+                <select id="nationalite" name="nationalite" required>
+                  <option value="">Sélectionner un statut</option>
+                  <option value="Américaine">Américaine</option>
+                  <option value="Péricaine">Péricaine</option>
+                  <option value="Double nationalité (décret appliqué)">Double nationalité (décret appliqué)</option>
+                  <option value="Sans papier / Inconnu">Sans papier / Inconnu</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="observations">Observations et suite donnée</label>
+                <textarea
+                  id="observations"
+                  name="observations"
+                  placeholder="Palpation, vérification du nombre de cartes d'identité, application du décret, décision finale..."
+                  required
+                ></textarea>
               </div>
             </div>
-          </div>
 
-          <div class="step-item">
-            <div class="step-num">5</div>
-            <div class="step-text">
-              Clôturer le contrôle.
+            <div class="form-actions">
+              <span class="form-hint">Tous les champs sont requis avant transmission.</span>
+              <button type="submit" class="btn-primary" id="submit-btn">Transmettre le rapport</button>
             </div>
-          </div>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- ONGLET 3 : FORMULAIRE INTERNE -->
-    <section id="formulaire" class="panel">
-      <div class="card">
-        <div class="card-title">Formulaire interne R.A.Z.</div>
-        <form id="raz-form">
-          <div class="form-grid">
-            <div class="field">
-              <label for="matricule">Matricule / Agent</label>
-              <input id="matricule" type="text" placeholder="Ex: RAZ-04" required />
-            </div>
-            <div class="field">
-              <label for="date">Date</label>
-              <input id="date" type="date" required />
-            </div>
-            <div class="field">
-              <label for="controle">Nom / Prénom du contrôlé</label>
-              <input id="controle" type="text" placeholder="Identité complète" required />
-            </div>
-            <div class="field">
-              <label for="nationalite">Statut nationalité</label>
-              <select id="nationalite" required>
-                <option value="">-- Sélectionner --</option>
-                <option value="Américaine">Américaine</option>
-                <option value="Péricaine">Péricaine</option>
-                <option value="Double nationalité (décret appliqué)">Double nationalité (décret appliqué)</option>
-                <option value="Sans papier / Inconnu">Sans papier / Inconnu</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field" style="margin-bottom: 18px;">
-            <label for="observations">Observations / Suite donnée</label>
-            <textarea id="observations" placeholder="Résumé du contrôle, pièces vérifiées, décret appliqué..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn-submit" id="submit-btn">Transmettre le rapport</button>
-          <div class="msg-box" id="msg-box"></div>
-        </form>
-      </div>
-    </section>
-
-    <footer>
-      S.A.B.P. // Division R.A.Z. — Usage interne uniquement
+    <footer class="footer">
+      <span class="mono">S.A.B.P. // R.A.Z.</span>
+      <span>Diffusion restreinte — Usage opérationnel</span>
     </footer>
   </div>
 
   <script>
-    // Webhook Discord intégré
     const WEBHOOK_URL = "https://discord.com/api/webhooks/1587173555450282065/L0zUGE5kMpqAMMwDsNLOq6NsnIxMh6CNyJ4sbX4HoF8wPNuA4T-tuj8PgBD_vdGzZ4rg";
 
-    function openTab(tabId, btn) {
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
+    const tabButtons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        sections.forEach((s) => s.classList.remove("is-active"));
+
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(targetId).classList.add("is-active");
+      });
+    });
+
+    const form = document.getElementById("raz-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedback = document.getElementById("feedback");
+
+    function showFeedback(type, message) {
+      feedback.className = `feedback is-${type}`;
+      feedback.textContent = message;
     }
 
-    document.getElementById('raz-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
 
-      const btn = document.getElementById('submit-btn');
-      const msgBox = document.getElementById('msg-box');
+      const matricule = document.getElementById("matricule").value.trim();
+      const date = document.getElementById("date").value;
+      const controle = document.getElementById("controle").value.trim();
+      const nationalite = document.getElementById("nationalite").value;
+      const observations = document.getElementById("observations").value.trim();
 
-      const matricule = document.getElementById('matricule').value.trim();
-      const date = document.getElementById('date').value;
-      const controle = document.getElementById('controle').value.trim();
-      const nationalite = document.getElementById('nationalite').value;
-      const observations = document.getElementById('observations').value.trim();
+      if (!matricule || !date || !controle || !nationalite || !observations) {
+        showFeedback("err", "Veuillez renseigner l'ensemble des champs du rapport.");
+        return;
+      }
 
-      btn.disabled = true;
-      btn.innerText = "Envoi en cours...";
-      msgBox.className = "msg-box";
-      msgBox.innerText = "";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Transmission...";
+      feedback.className = "feedback";
+      feedback.textContent = "";
 
       const payload = {
-        username: "R.A.Z. — Rapport Interne",
+        username: "R.A.Z. — Rapports",
         embeds: [
           {
-            title: "Nouveau rapport de contrôle R.A.Z.",
-            color: 15909376, // Jaune tactique (#f2c200)
+            title: "Rapport de contrôle — R.A.Z.",
+            color: 14725658,
             fields: [
               { name: "Agent / Matricule", value: matricule, inline: true },
               { name: "Date", value: date, inline: true },
-              { name: "Personne contrôlée", value: controle, inline: false },
-              { name: "Nationalité / Statut", value: nationalite, inline: false },
-              { name: "Observations / Suite donnée", value: observations, inline: false }
+              { name: "Identité contrôlée", value: controle, inline: false },
+              { name: "Statut de nationalité", value: nationalite, inline: false },
+              { name: "Observations / Suite donnée", value: observations.slice(0, 1024), inline: false }
             ],
             footer: { text: "S.A.B.P. // Division R.A.Z." },
             timestamp: new Date().toISOString()
@@ -594,26 +754,23 @@
       };
 
       try {
-        const res = await fetch(WEBHOOK_URL, {
+        const response = await fetch(WEBHOOK_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
 
-        if (res.ok) {
-          msgBox.className = "msg-box ok";
-          msgBox.innerText = "Rapport transmis avec succès sur Discord.";
-          e.target.reset();
-        } else {
-          msgBox.className = "msg-box err";
-          msgBox.innerText = "Erreur lors de l'envoi (vérifiez l'URL du webhook).";
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
         }
-      } catch (err) {
-        msgBox.className = "msg-box err";
-        msgBox.innerText = "Impossible de joindre Discord. Vérifiez votre connexion ou l'URL.";
+
+        showFeedback("ok", "Rapport transmis sur Discord.");
+        form.reset();
+      } catch (error) {
+        showFeedback("err", "Échec de la transmission. Vérifiez le webhook Discord ou la connexion.");
       } finally {
-        btn.disabled = false;
-        btn.innerText = "Transmettre le rapport";
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Transmettre le rapport";
       }
     });
   </script>
