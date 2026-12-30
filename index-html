@@ -87,150 +87,10 @@
       pointer-events: none;
     }
 
-    /* ---- PORTE D'ACCÈS (ÉCRAN DE CODE) ---- */
-    .access-gate {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      z-index: 100;
-      transition: opacity 0.35s ease, visibility 0.35s ease;
-    }
-
-    .access-gate.is-unlocked {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-card {
-      width: 100%;
-      max-width: 420px;
-      background: linear-gradient(180deg, rgba(22, 29, 24, 0.95), rgba(16, 21, 18, 0.98));
-      border: 1px solid var(--border-subtle);
-      border-top: 2px solid var(--accent);
-      border-radius: var(--radius);
-      padding: 36px 32px 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      text-align: center;
-    }
-
-    .gate-card.is-shake {
-      animation: gateShake 0.38s ease;
-    }
-
-    @keyframes gateShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px); }
-      40% { transform: translateX(8px); }
-      60% { transform: translateX(-5px); }
-      80% { transform: translateX(5px); }
-    }
-
-    .gate-logo-wrap {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .gate-logo-wrap img {
-      width: 82%;
-      height: 82%;
-      object-fit: contain;
-    }
-
-    .gate-eyebrow {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      margin-bottom: 6px;
-    }
-
-    .gate-title {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .gate-sub {
-      font-size: 13px;
-      color: var(--text-secondary);
-      margin-bottom: 24px;
-    }
-
-    .gate-input {
-      width: 100%;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 13px 14px;
-      color: var(--text-primary);
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      text-align: center;
-      outline: none;
-      margin-bottom: 14px;
-      transition: border-color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .gate-input:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-glow);
-    }
-
-    .gate-error {
-      display: none;
-      font-size: 12.5px;
-      color: #f3c4c4;
-      background: rgba(207, 107, 107, 0.12);
-      border: 1px solid rgba(207, 107, 107, 0.4);
-      border-radius: var(--radius);
-      padding: 9px 12px;
-      margin-bottom: 14px;
-    }
-
-    .gate-error.is-visible {
-      display: block;
-    }
-
-    .gate-btn {
-      width: 100%;
-    }
-
-    .gate-foot {
-      margin-top: 20px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-subtle);
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    /* ---- CONTENU DU PORTAIL (CACHÉ TANT QUE VERROUILLÉ) ---- */
     .shell {
       max-width: 1000px;
       margin: 0 auto;
       padding: 40px 24px 64px;
-      display: none;
-    }
-
-    .shell.is-visible {
-      display: block;
-      animation: sectionFade 0.35s ease;
     }
 
     /* En-tête institutionnel */
@@ -400,22 +260,13 @@
       box-shadow: 0 0 8px rgba(95, 184, 130, 0.7);
     }
 
-    .lock-btn {
-      appearance: none;
+    .doc-code {
+      padding: 6px 10px;
       background: var(--bg-input);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius);
       color: var(--text-muted);
-      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
       font-size: 11px;
-      padding: 6px 10px;
-      cursor: pointer;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .lock-btn:hover {
-      color: var(--text-primary);
-      border-color: var(--border-strong);
     }
 
     /* Navigation par onglets */
@@ -843,46 +694,7 @@
   <div class="grid-backdrop" aria-hidden="true"></div>
   <div class="vignette-backdrop" aria-hidden="true"></div>
 
-  <!-- PORTE D'ACCÈS -->
-  <div class="access-gate" id="access-gate">
-    <div class="gate-card" id="gate-card">
-      <div class="gate-logo-wrap">
-        <img
-          id="gate-logo-img"
-          src="https://cdn.discordapp.com/attachments/1552749291100180663/1587176688427606046/sabp.png?ex=6b35f73a&is=6b34a5ba&hm=96c90e2473d265e51de90c9cbba225270dd5b16461922ac12c0367c8c280167a&"
-          alt="Logo S.A.B.P."
-          referrerpolicy="no-referrer"
-        />
-        <div class="logo-fallback mono" id="gate-logo-fallback">
-          <span class="logo-fallback-code">S.A.B.P.</span>
-          <span class="logo-fallback-sub">R.A.Z.</span>
-        </div>
-      </div>
-
-      <div class="gate-eyebrow mono">S.A.B.P. // ZONE RESTREINTE</div>
-      <h2 class="gate-title">Accès Portail R.A.Z.</h2>
-      <p class="gate-sub">Veuillez saisir votre code d'autorisation pour déverrouiller le terminal.</p>
-
-      <form id="gate-form" autocomplete="off">
-        <input
-          type="password"
-          id="gate-code"
-          class="gate-input"
-          placeholder="••••••••"
-          aria-label="Code d'accès"
-          required
-          autofocus
-        />
-        <div class="gate-error" id="gate-error">Code d'accès incorrect.</div>
-        <button type="submit" class="btn-primary gate-btn">Déverrouiller l'accès</button>
-      </form>
-
-      <div class="gate-foot mono">ACCÈS STRICTEMENT RÉSERVÉ AUX AGENTS</div>
-    </div>
-  </div>
-
-  <!-- PORTAIL PRINCIPAL -->
-  <div class="shell" id="portal-shell">
+  <div class="shell">
     <header class="masthead">
       <div class="masthead-left">
         <div class="logo-3d-stage" id="logo-stage" aria-hidden="true">
@@ -911,7 +723,7 @@
       </div>
       <div class="meta-strip">
         <span class="status-indicator">Opérationnel</span>
-        <button type="button" class="lock-btn" id="lock-btn" title="Verrouiller la session">VERROUILLER</button>
+        <span class="doc-code mono">DOC-RAZ-2026</span>
       </div>
     </header>
 
@@ -1103,78 +915,18 @@
   </div>
 
   <script>
-    // ============================================================
-    // CONFIGURATION
-    // ============================================================
-    // Change le code d'accès ici :
-    const ACCESS_CODE = "RAZ-2026";
-    const SESSION_KEY = "raz_portal_unlocked";
-
     const WEBHOOK_URL = "https://discord.com/api/webhooks/1587817534265229328/KqqutxLuezCoqKXw2LJ-RHNuDmpF-Vsfg7xqrihbJGpmx__PeszSieFBWHlBMcydra1x";
 
-    // ============================================================
-    // PORTE D'ACCÈS
-    // ============================================================
-    const accessGate = document.getElementById("access-gate");
-    const gateCard = document.getElementById("gate-card");
-    const gateForm = document.getElementById("gate-form");
-    const gateCodeInput = document.getElementById("gate-code");
-    const gateError = document.getElementById("gate-error");
-    const portalShell = document.getElementById("portal-shell");
-    const lockBtn = document.getElementById("lock-btn");
+    // Repli propre si le lien CDN Discord expire ou est bloqué
+    const logoImg = document.getElementById("sabp-logo-img");
+    const logoFallback = document.getElementById("sabp-logo-fallback");
 
-    function unlockPortal() {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      accessGate.classList.add("is-unlocked");
-      portalShell.classList.add("is-visible");
-      gateError.classList.remove("is-visible");
-      gateCodeInput.value = "";
+    if (logoImg && logoFallback) {
+      logoImg.addEventListener("error", () => {
+        logoImg.style.display = "none";
+        logoFallback.classList.add("is-visible");
+      });
     }
-
-    function lockPortal() {
-      sessionStorage.removeItem(SESSION_KEY);
-      portalShell.classList.remove("is-visible");
-      accessGate.classList.remove("is-unlocked");
-      setTimeout(() => gateCodeInput.focus(), 100);
-    }
-
-    if (sessionStorage.getItem(SESSION_KEY) === "1") {
-      unlockPortal();
-    }
-
-    gateForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const entered = gateCodeInput.value.trim();
-
-      if (entered === ACCESS_CODE) {
-        unlockPortal();
-      } else {
-        gateError.classList.add("is-visible");
-        gateCard.classList.remove("is-shake");
-        void gateCard.offsetWidth; // relance l'animation
-        gateCard.classList.add("is-shake");
-        gateCodeInput.select();
-      }
-    });
-
-    lockBtn.addEventListener("click", lockPortal);
-
-    // ============================================================
-    // REPLI LOGO SI LE LIEN CDN DISCORD EXPIRE
-    // ============================================================
-    function setupLogoFallback(imgId, fallbackId) {
-      const img = document.getElementById(imgId);
-      const fallback = document.getElementById(fallbackId);
-      if (img && fallback) {
-        img.addEventListener("error", () => {
-          img.style.display = "none";
-          fallback.classList.add("is-visible");
-        });
-      }
-    }
-
-    setupLogoFallback("gate-logo-img", "gate-logo-fallback");
-    setupLogoFallback("sabp-logo-img", "sabp-logo-fallback");
 
     // Inclinaison 3D du logo au survol
     const logoStage = document.getElementById("logo-stage");
@@ -1195,9 +947,7 @@
       });
     }
 
-    // ============================================================
-    // NAVIGATION PAR ONGLETS
-    // ============================================================
+    // Navigation par onglets
     const tabButtons = document.querySelectorAll(".nav-btn");
     const sections = document.querySelectorAll(".section");
 
@@ -1217,9 +967,7 @@
       });
     });
 
-    // ============================================================
-    // ENVOI DISCORD
-    // ============================================================
+    // Envoi Discord
     const form = document.getElementById("raz-form");
     const submitBtn = document.getElementById("submit-btn");
     const feedback = document.getElementById("feedback");
