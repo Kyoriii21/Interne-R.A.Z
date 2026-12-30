@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S.A.B.P. — R.A.Z. | Portail Interne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #090c0a;
+      --bg-surface: #101512;
+      --bg-elevated: #161d18;
+      --bg-input: #0c100d;
+
+      --border-subtle: #243028;
+      --border-strong: #36473c;
+
+      /* Vert soft tactique S.A.B.P. */
+      --accent: #6fa583;
+      --accent-hover: #5c9170;
+      --accent-bright: #8bc09e;
+      --accent-soft: rgba(111, 165, 131, 0.12);
+      --accent-glow: rgba(111, 165, 131, 0.22);
+
+      --text-primary: #eef2ef;
+      --text-secondary: #a8b5ac;
+      --text-muted: #707d74;
+
+      --danger: #cf6b6b;
+      --success: #5fb882;
+      --radius: 3px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    /* Grille 3D discrète en arrière-plan */
+    .grid-backdrop {
+      position: fixed;
+      inset: -45%;
+      width: 190%;
+      height: 190%;
+      background-image:
+        linear-gradient(to right, rgba(111, 165, 131, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(111, 165, 131, 0.055) 1px, transparent 1px);
+      background-size: 64px 64px;
+      transform: perspective(760px) rotateX(60deg) translateY(0);
+      animation: driftGrid 28s linear infinite;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    @keyframes driftGrid {
+      0% { transform: perspective(760px) rotateX(60deg) translateY(0); }
+      100% { transform: perspective(760px) rotateX(60deg) translateY(64px); }
+    }
+
+    .vignette-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, rgba(111, 165, 131, 0.12), transparent 68%),
+        linear-gradient(to bottom, rgba(9, 12, 10, 0.25), rgba(9, 12, 10, 0.96) 78%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ---- PORTE D'ACCÈS (ÉCRAN DE CODE) ---- */
+    .access-gate {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 100;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .access-gate.is-unlocked {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, rgba(22, 29, 24, 0.95), rgba(16, 21, 18, 0.98));
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 36px 32px 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      text-align: center;
+    }
+
+    .gate-card.is-shake {
+      animation: gateShake 0.38s ease;
+    }
+
+    @keyframes gateShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .gate-logo-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .gate-logo-wrap img {
+      width: 82%;
+      height: 82%;
+      object-fit: contain;
+    }
+
+    .gate-eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .gate-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .gate-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .gate-input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      color: var(--text-primary);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      text-align: center;
+      outline: none;
+      margin-bottom: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .gate-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .gate-error {
+      display: none;
+      font-size: 12.5px;
+      color: #f3c4c4;
+      background: rgba(207, 107, 107, 0.12);
+      border: 1px solid rgba(207, 107, 107, 0.4);
+      border-radius: var(--radius);
+      padding: 9px 12px;
+      margin-bottom: 14px;
+    }
+
+    .gate-error.is-visible {
+      display: block;
+    }
+
+    .gate-btn {
+      width: 100%;
+    }
+
+    .gate-foot {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ---- CONTENU DU PORTAIL (CACHÉ TANT QUE VERROUILLÉ) ---- */
+    .shell {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+      display: none;
+    }
+
+    .shell.is-visible {
+      display: block;
+      animation: sectionFade 0.35s ease;
+    }
+
+    /* En-tête institutionnel */
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, rgba(22, 29, 24, 0.92), rgba(16, 21, 18, 0.96));
+      border: 1px solid var(--border-subtle);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    /* Logo 3D S.A.B.P. */
+    .logo-3d-stage {
+      width: 80px;
+      height: 80px;
+      perspective: 750px;
+      flex-shrink: 0;
+    }
+
+    .logo-3d-emblem {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out;
+      animation: emblemFloat 7.5s ease-in-out infinite;
+    }
+
+    .logo-3d-stage:hover .logo-3d-emblem {
+      animation-play-state: paused;
+    }
+
+    @keyframes emblemFloat {
+      0%, 100% {
+        transform: rotateY(-12deg) rotateX(6deg);
+      }
+      50% {
+        transform: rotateY(14deg) rotateX(-5deg);
+      }
+    }
+
+    .logo-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      border-radius: var(--radius);
+      backface-visibility: hidden;
+    }
+
+    .logo-layer-back {
+      transform: translateZ(-8px);
+      background: #0a0d0b;
+      border-color: var(--border-subtle);
+    }
+
+    .logo-layer-mid {
+      transform: translateZ(-4px);
+      background: #121814;
+      border-color: rgba(111, 165, 131, 0.35);
+    }
+
+    .logo-layer-front {
+      transform: translateZ(4px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(139, 192, 158, 0.12);
+    }
+
+    .logo-layer-front img {
+      width: 84%;
+      height: 84%;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
+    }
+
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+      color: var(--accent-bright);
+      letter-spacing: 0.08em;
+      text-align: center;
+      user-select: none;
+    }
+
+    .logo-fallback.is-visible {
+      display: flex;
+    }
+
+    .logo-fallback-code {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .logo-fallback-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 6px;
+    }
+
+    .masthead h1 {
+      font-size: clamp(22px, 3.2vw, 30px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .masthead-sub {
+      margin-top: 4px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(111, 165, 131, 0.32);
+      border-radius: var(--radius);
+      color: var(--accent-bright);
+      font-weight: 500;
+      font-size: 12px;
+    }
+
+    .status-indicator::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px rgba(95, 184, 130, 0.7);
+    }
+
+    .lock-btn {
+      appearance: none;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lock-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    /* Navigation par onglets */
+    .nav {
+      display: flex;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-top: 24px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 13px 20px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text-primary);
+      background: rgba(111, 165, 131, 0.05);
+    }
+
+    .nav-btn.is-active {
+      color: var(--accent-bright);
+      border-bottom-color: var(--accent);
+      background: var(--bg-surface);
+    }
+
+    /* Sections */
+    .section {
+      display: none;
+      margin-top: 24px;
+      animation: sectionFade 0.22s ease;
+    }
+
+    .section.is-active {
+      display: block;
+    }
+
+    @keyframes sectionFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .panel-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .panel-tag {
+      font-size: 11px;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 2px;
+      border: 1px solid rgba(111, 165, 131, 0.24);
+    }
+
+    .panel-body {
+      padding: 24px;
+    }
+
+    /* Cartes synthétiques Aperçu */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Tableau fiche unité */
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      text-align: left;
+      padding: 13px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 14px;
+    }
+
+    .spec-table tr:last-child th,
+    .spec-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .spec-table th {
+      width: 230px;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    .spec-table td {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .prose {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 74ch;
+    }
+
+    .prose strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Procédures */
+    .procedure-list {
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .procedure-row {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: start;
+    }
+
+    .procedure-row:first-child {
+      padding-top: 0;
+    }
+
+    .procedure-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .procedure-index {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 28px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid rgba(111, 165, 131, 0.3);
+      border-radius: 2px;
+    }
+
+    .procedure-index::before {
+      content: "0" counter(step);
+    }
+
+    .procedure-main {
+      font-size: 14px;
+      color: var(--text-primary);
+      padding-top: 2px;
+    }
+
+    .procedure-main strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .decree-callout {
+      margin-top: 12px;
+      padding: 15px 18px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 2px solid var(--accent);
+      border-radius: 2px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .decree-callout-head {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-bright);
+      margin-bottom: 8px;
+    }
+
+    .decree-callout ul {
+      padding-left: 18px;
+    }
+
+    .decree-callout li {
+      margin-bottom: 6px;
+    }
+
+    .decree-callout li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Formulaire */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      appearance: none;
+      background: var(--accent);
+      color: #09100b;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 11px 26px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-bright);
+      border-color: var(--accent-bright);
+    }
+
+    .btn-primary:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .feedback.is-ok {
+      display: block;
+      background: rgba(95, 184, 130, 0.12);
+      border-color: rgba(95, 184, 130, 0.4);
+      color: #c2eed2;
+    }
+
+    .feedback.is-err {
+      display: block;
+      background: rgba(207, 107, 107, 0.12);
+      border-color: rgba(207, 107, 107, 0.4);
+      color: #f3c4c4;
+    }
+
+    /* Pied de page */
+    .footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: 24px 16px 48px;
+      }
+
+      .masthead,
+      .panel-body,
+      .panel-header {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .spec-table th,
+      .spec-table td {
+        padding: 11px 18px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo-3d-stage {
+        width: 64px;
+        height: 64px;
+      }
+
+      .spec-table th {
+        width: 140px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+  <div class="vignette-backdrop" aria-hidden="true"></div>
+
+  <!-- PORTE D'ACCÈS -->
+  <div class="access-gate" id="access-gate">
+    <div class="gate-card" id="gate-card">
+      <div class="gate-logo-wrap">
+        <img
+          id="gate-logo-img"
+          src="https://cdn.discordapp.com/attachments/1552749291100180663/1587176688427606046/sabp.png?ex=6b35f73a&is=6b34a5ba&hm=96c90e2473d265e51de90c9cbba225270dd5b16461922ac12c0367c8c280167a&"
+          alt="Logo S.A.B.P."
+          referrerpolicy="no-referrer"
+        />
+        <div class="logo-fallback mono" id="gate-logo-fallback">
+          <span class="logo-fallback-code">S.A.B.P.</span>
+          <span class="logo-fallback-sub">R.A.Z.</span>
+        </div>
+      </div>
+
+      <div class="gate-eyebrow mono">S.A.B.P. // ZONE RESTREINTE</div>
+      <h2 class="gate-title">Accès Portail R.A.Z.</h2>
+      <p class="gate-sub">Veuillez saisir votre code d'autorisation pour déverrouiller le terminal.</p>
+
+      <form id="gate-form" autocomplete="off">
+        <input
+          type="password"
+          id="gate-code"
+          class="gate-input"
+          placeholder="••••••••"
+          aria-label="Code d'accès"
+          required
+          autofocus
+        />
+        <div class="gate-error" id="gate-error">Code d'accès incorrect.</div>
+        <button type="submit" class="btn-primary gate-btn">Déverrouiller l'accès</button>
+      </form>
+
+      <div class="gate-foot mono">ACCÈS STRICTEMENT RÉSERVÉ AUX AGENTS</div>
+    </div>
+  </div>
+
+  <!-- PORTAIL PRINCIPAL -->
+  <div class="shell" id="portal-shell">
+    <header class="masthead">
+      <div class="masthead-left">
+        <div class="logo-3d-stage" id="logo-stage" aria-hidden="true">
+          <div class="logo-3d-emblem" id="logo-emblem">
+            <div class="logo-layer logo-layer-back"></div>
+            <div class="logo-layer logo-layer-mid"></div>
+            <div class="logo-layer logo-layer-front">
+              <img
+                id="sabp-logo-img"
+                src="https://cdn.discordapp.com/attachments/1552749291100180663/1587176688427606046/sabp.png?ex=6b35f73a&is=6b34a5ba&hm=96c90e2473d265e51de90c9cbba225270dd5b16461922ac12c0367c8c280167a&"
+                alt="Logo S.A.B.P."
+                referrerpolicy="no-referrer"
+              />
+              <div class="logo-fallback mono" id="sabp-logo-fallback">
+                <span class="logo-fallback-code">S.A.B.P.</span>
+                <span class="logo-fallback-sub">R.A.Z.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow mono">S.A.B.P. // DIVISION FÉDÉRALE</div>
+          <h1>Restriction &amp; Access Zone (R.A.Z.)</h1>
+          <p class="masthead-sub">Portail opérationnel, procédures de contrôle et transmission de rapports</p>
+        </div>
+      </div>
+      <div class="meta-strip">
+        <span class="status-indicator">Opérationnel</span>
+        <button type="button" class="lock-btn" id="lock-btn" title="Verrouiller la session">VERROUILLER</button>
+      </div>
+    </header>
+
+    <nav class="nav" role="tablist" aria-label="Navigation du portail">
+      <button class="nav-btn is-active" role="tab" aria-selected="true" data-target="apercu">Aperçu</button>
+      <button class="nav-btn" role="tab" aria-selected="false" data-target="procedures">Procédures</button>
+      <button class="nav-btn" role="tab" aria-selected="false" data-target="formulaire">Formulaire interne R.A.Z.</button>
+    </nav>
+
+    <!-- APERÇU -->
+    <section id="apercu" class="section is-active" role="tabpanel">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Unité</div>
+          <div class="kpi-value mono">R.A.Z.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Tutelle</div>
+          <div class="kpi-value">S.A.B.P.</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Dotation</div>
+          <div class="kpi-value">Civil + Kevlar</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Fiche d'unité</span>
+          <span class="panel-tag mono">USAGE INTERNE</span>
+        </div>
+        <div class="panel-body" style="padding: 0;">
+          <table class="spec-table">
+            <tbody>
+              <tr>
+                <th>Désignation complète</th>
+                <td>Restriction &amp; Access Zone (R.A.Z.)</td>
+              </tr>
+              <tr>
+                <th>Autorité de tutelle</th>
+                <td>S.A.B.P.</td>
+              </tr>
+              <tr>
+                <th>Équipement standard</th>
+                <td>Tenue civile, protection balistique (Kevlar), accréditation</td>
+              </tr>
+              <tr>
+                <th>Référentiel actif</th>
+                <td class="mono">Décret de Los Santos (11/12/2026)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Cadre d'emploi</span>
+        </div>
+        <div class="panel-body">
+          <p class="prose">
+            Cet espace centralise la séquence de contrôle réglementaire de la division <strong>R.A.Z.</strong> et le
+            canal de remontée des constatations. Chaque intervention doit respecter l'ordre des étapes de l'onglet
+            <strong>Procédures</strong> avant consignation dans le <strong>Formulaire interne R.A.Z.</strong>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCÉDURES -->
+    <section id="procedures" class="section" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Procédures de contrôle</span>
+          <span class="panel-tag mono">5 ÉTAPES</span>
+        </div>
+        <div class="panel-body">
+          <ol class="procedure-list">
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Observer l'environnement (sorties, angles morts, mains, monde autour).
+              </div>
+            </li>
+
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Approcher à bonne distance et montrer son appartenance au <strong>S.A.B.P.</strong> (plus précisément <strong>R.A.Z.</strong>).
+              </div>
+            </li>
+
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Procéder à une palpation de sécurité, et demander sa carte d'identité (vérifier s'il n'en a pas plusieurs sur lui).
+              </div>
+            </li>
+
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Appliquer le <strong>décret de Los Santos du 11/12/2026</strong> (<em>rétablissement du visa pour Cayo Perico et suppression de la double nationalité</em>) :
+                <div class="decree-callout">
+                  <div class="decree-callout-head mono">Dispositions applicables</div>
+                  <ul>
+                    <li><strong>Visa / Entrée (Art. 1er) :</strong> tout ressortissant péricain souhaitant entrer à Los Santos doit détenir un visa valide (65 000 $ l'unité) délivré par le gouvernement de Los Santos ou de Blaine County ; les dispositions contraires antérieures sont abrogées.</li>
+                    <li><strong>Fin de la double nationalité (Art. 2) :</strong> la double nationalité américaine et péricaine n'est plus reconnue ; nul ne peut se prévaloir simultanément des deux.</li>
+                    <li><strong>Détenteurs des deux cartes d'identité (Art. 3) :</strong> considérés comme ressortissants péricains, donc en situation irrégulière sur le territoire américain : mesure d'expulsion exécutée par les autorités compétentes, et carte d'identité américaine saisie et invalidée.</li>
+                    <li><strong>Exécution et entrée en vigueur (Art. 4–5) :</strong> exécuté par la police (LSPD) et les agents fédéraux (FIB, notamment SABP sur frontière), en vigueur dès publication au Journal officiel de Los Santos.</li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+            <li class="procedure-row">
+              <div class="procedure-index mono"></div>
+              <div class="procedure-main">
+                Clôturer le contrôle.
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULAIRE INTERNE -->
+    <section id="formulaire" class="section" role="tabpanel">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Formulaire interne R.A.Z.</span>
+          <span class="panel-tag mono">TRANSMISSION DISCORD</span>
+        </div>
+        <div class="panel-body">
+          <form id="raz-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="matricule">Matricule / Agent</label>
+                <input id="matricule" name="matricule" type="text" placeholder="RAZ-04" required />
+              </div>
+
+              <div class="field">
+                <label for="date">Date du contrôle</label>
+                <input id="date" name="date" type="date" required />
+              </div>
+
+              <div class="field">
+                <label for="controle">Identité du contrôlé</label>
+                <input id="controle" name="controle" type="text" placeholder="Nom et prénom" required />
+              </div>
+
+              <div class="field">
+                <label for="nationalite">Statut de nationalité</label>
+                <select id="nationalite" name="nationalite" required>
+                  <option value="">Sélectionner un statut</option>
+                  <option value="Américaine">Américaine</option>
+                  <option value="Péricaine">Péricaine</option>
+                  <option value="Double nationalité (décret appliqué)">Double nationalité (décret appliqué)</option>
+                  <option value="Sans papier / Inconnu">Sans papier / Inconnu</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="observations">Observations et suite donnée</label>
+                <textarea
+                  id="observations"
+                  name="observations"
+                  placeholder="Palpation, vérification du nombre de cartes d'identité, visa (65 000 $), saisie/expulsion selon le décret..."
+                  required
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <span class="form-hint">Tous les champs sont requis avant transmission.</span>
+              <button type="submit" class="btn-primary" id="submit-btn">Transmettre le rapport</button>
+            </div>
+
+            <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span class="mono">S.A.B.P. // R.A.Z.</span>
+      <span>Diffusion restreinte — Usage opérationnel</span>
+    </footer>
+  </div>
+
+  <script>
+    // ============================================================
+    // CONFIGURATION
+    // ============================================================
+    // Change le code d'accès ici :
+    const ACCESS_CODE = "RAZ-2026";
+    const SESSION_KEY = "raz_portal_unlocked";
+
+    const WEBHOOK_URL = "https://discord.com/api/webhooks/1587817534265229328/KqqutxLuezCoqKXw2LJ-RHNuDmpF-Vsfg7xqrihbJGpmx__PeszSieFBWHlBMcydra1x";
+
+    // ============================================================
+    // PORTE D'ACCÈS
+    // ============================================================
+    const accessGate = document.getElementById("access-gate");
+    const gateCard = document.getElementById("gate-card");
+    const gateForm = document.getElementById("gate-form");
+    const gateCodeInput = document.getElementById("gate-code");
+    const gateError = document.getElementById("gate-error");
+    const portalShell = document.getElementById("portal-shell");
+    const lockBtn = document.getElementById("lock-btn");
+
+    function unlockPortal() {
+      sessionStorage.setItem(SESSION_KEY, "1");
+      accessGate.classList.add("is-unlocked");
+      portalShell.classList.add("is-visible");
+      gateError.classList.remove("is-visible");
+      gateCodeInput.value = "";
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem(SESSION_KEY);
+      portalShell.classList.remove("is-visible");
+      accessGate.classList.remove("is-unlocked");
+      setTimeout(() => gateCodeInput.focus(), 100);
+    }
+
+    if (sessionStorage.getItem(SESSION_KEY) === "1") {
+      unlockPortal();
+    }
+
+    gateForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const entered = gateCodeInput.value.trim();
+
+      if (entered === ACCESS_CODE) {
+        unlockPortal();
+      } else {
+        gateError.classList.add("is-visible");
+        gateCard.classList.remove("is-shake");
+        void gateCard.offsetWidth; // relance l'animation
+        gateCard.classList.add("is-shake");
+        gateCodeInput.select();
+      }
+    });
+
+    lockBtn.addEventListener("click", lockPortal);
+
+    // ============================================================
+    // REPLI LOGO SI LE LIEN CDN DISCORD EXPIRE
+    // ============================================================
+    function setupLogoFallback(imgId, fallbackId) {
+      const img = document.getElementById(imgId);
+      const fallback = document.getElementById(fallbackId);
+      if (img && fallback) {
+        img.addEventListener("error", () => {
+          img.style.display = "none";
+          fallback.classList.add("is-visible");
+        });
+      }
+    }
+
+    setupLogoFallback("gate-logo-img", "gate-logo-fallback");
+    setupLogoFallback("sabp-logo-img", "sabp-logo-fallback");
+
+    // Inclinaison 3D du logo au survol
+    const logoStage = document.getElementById("logo-stage");
+    const logoEmblem = document.getElementById("logo-emblem");
+
+    if (logoStage && logoEmblem) {
+      logoStage.addEventListener("mousemove", (event) => {
+        const rect = logoStage.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        const rotateY = x * 44;
+        const rotateX = -y * 36;
+        logoEmblem.style.transform = `rotateX(${rotateX.toFixed(1)}deg) rotateY(${rotateY.toFixed(1)}deg) translateZ(6px)`;
+      });
+
+      logoStage.addEventListener("mouseleave", () => {
+        logoEmblem.style.transform = "";
+      });
+    }
+
+    // ============================================================
+    // NAVIGATION PAR ONGLETS
+    // ============================================================
+    const tabButtons = document.querySelectorAll(".nav-btn");
+    const sections = document.querySelectorAll(".section");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+
+        tabButtons.forEach((b) => {
+          b.classList.remove("is-active");
+          b.setAttribute("aria-selected", "false");
+        });
+        sections.forEach((s) => s.classList.remove("is-active"));
+
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-selected", "true");
+        document.getElementById(targetId).classList.add("is-active");
+      });
+    });
+
+    // ============================================================
+    // ENVOI DISCORD
+    // ============================================================
+    const form = document.getElementById("raz-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const feedback = document.getElementById("feedback");
+
+    function showFeedback(type, message) {
+      feedback.className = `feedback is-${type}`;
+      feedback.textContent = message;
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const matricule = document.getElementById("matricule").value.trim();
+      const date = document.getElementById("date").value;
+      const controle = document.getElementById("controle").value.trim();
+      const nationalite = document.getElementById("nationalite").value;
+      const observations = document.getElementById("observations").value.trim();
+
+      if (!matricule || !date || !controle || !nationalite || !observations) {
+        showFeedback("err", "Veuillez renseigner l'ensemble des champs du rapport.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Transmission...";
+      feedback.className = "feedback";
+      feedback.textContent = "";
+
+      const payload = {
+        username: "R.A.Z. — Rapports",
+        embeds: [
+          {
+            title: "Rapport de contrôle — R.A.Z.",
+            color: 7316867, // Vert soft S.A.B.P. (#6fa583)
+            fields: [
+              { name: "Agent / Matricule", value: matricule, inline: true },
+              { name: "Date", value: date, inline: true },
+              { name: "Identité contrôlée", value: controle, inline: false },
+              { name: "Statut de nationalité", value: nationalite, inline: false },
+              { name: "Observations / Suite donnée", value: observations.slice(0, 1024), inline: false }
+            ],
+            footer: { text: "S.A.B.P. // Division R.A.Z." },
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        const response = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        showFeedback("ok", "Rapport transmis sur Discord.");
+        form.reset();
+      } catch (error) {
+        showFeedback("err", "Échec de la transmission. Vérifiez le webhook Discord ou la connexion.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Transmettre le rapport";
+      }
+    });
+  </script>
+</body>
+</html>
