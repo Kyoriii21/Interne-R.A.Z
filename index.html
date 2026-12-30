@@ -180,6 +180,34 @@
       filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65));
     }
 
+    .logo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      width: 100%;
+      height: 100%;
+      color: var(--accent-bright);
+      letter-spacing: 0.08em;
+      text-align: center;
+      user-select: none;
+    }
+
+    .logo-fallback.is-visible {
+      display: flex;
+    }
+
+    .logo-fallback-code {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .logo-fallback-sub {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
     .eyebrow {
       font-size: 11px;
       font-weight: 600;
@@ -675,9 +703,15 @@
             <div class="logo-layer logo-layer-mid"></div>
             <div class="logo-layer logo-layer-front">
               <img
-                src="https://cdn.discordapp.com/attachments/1552749291100180663/1587176688427606046/sabp.png?ex=6b33fcfa&is=6b32ab7a&hm=4baa6572c7f8046d7f239776f843795f1b185322eb2ecb6c705e602964678d7c&"
+                id="sabp-logo-img"
+                src="https://cdn.discordapp.com/attachments/1552749291100180663/1587176688427606046/sabp.png?ex=6b35f73a&is=6b34a5ba&hm=96c90e2473d265e51de90c9cbba225270dd5b16461922ac12c0367c8c280167a&"
                 alt="Logo S.A.B.P."
+                referrerpolicy="no-referrer"
               />
+              <div class="logo-fallback mono" id="sabp-logo-fallback">
+                <span class="logo-fallback-code">S.A.B.P.</span>
+                <span class="logo-fallback-sub">R.A.Z.</span>
+              </div>
             </div>
           </div>
         </div>
@@ -882,6 +916,17 @@
 
   <script>
     const WEBHOOK_URL = "https://discord.com/api/webhooks/1587817534265229328/KqqutxLuezCoqKXw2LJ-RHNuDmpF-Vsfg7xqrihbJGpmx__PeszSieFBWHlBMcydra1x";
+
+    // Repli propre si le lien CDN Discord expire ou est bloqué
+    const logoImg = document.getElementById("sabp-logo-img");
+    const logoFallback = document.getElementById("sabp-logo-fallback");
+
+    if (logoImg && logoFallback) {
+      logoImg.addEventListener("error", () => {
+        logoImg.style.display = "none";
+        logoFallback.classList.add("is-visible");
+      });
+    }
 
     // Inclinaison 3D du logo au survol
     const logoStage = document.getElementById("logo-stage");
